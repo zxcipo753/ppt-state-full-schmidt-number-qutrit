@@ -670,6 +670,11 @@ matrices. The reduction from complex coefficients, the control of shared
 boundary sites and the extension to arbitrary matrices of rank at most
 two are proved in the text.
 
+\paragraph{Formalization scope.}
+Lean~4 proves that $\rho$ in~\eqref{eq:state} is PPT, verifies both ranks in Theorem~\ref{thm:main} and the trace identity~\eqref{eq:pair}, and rules out $W=P+Q^\Gamma$ with $P,Q\succeq0$.
+Assuming Lemma~\ref{lem:local} for $\max_i|a_i|=1$, Lean proves~\eqref{eq:margin}, $\SN(\rho)=3$ and the existence of a PPT state of Schmidt number three on $\C^3\otimes\C^n$ for every $n\ge1524$.
+The separate Lean proof of $G(x,y)\succ0$ on $[0,1]^2$ assumes $M_{abrs}\succ0$ for all indices in~\eqref{eq:matrices}, with the leading minors checked by \texttt{verify.py} and the remaining arguments for Lemma~\ref{lem:local} and the map $\Phi$ given in the text.
+
 \newpage
 \appendix
 \section{An integer certificate for the boundary estimate}\label{sec:bernstein}
@@ -745,7 +750,7 @@ proof of the boundary estimate.
 
 \newpage
 \section*{Acknowledgments}
-This work was carried out with AI assistance from Antigravity and Codex for literature synthesis, proof exploration, computational verification, and manuscript preparation. All mathematical statements, proofs, and computations were independently audited and verified by the authors, who take full responsibility for the content.
+This work was carried out with AI assistance from Antigravity and Codex for literature synthesis, proof exploration, computational verification, Lean 4 formalization, and manuscript preparation. All mathematical statements, proofs, and computations were independently audited and verified by the authors, who take full responsibility for the content.
 
 \begin{thebibliography}{99}
 \raggedright
