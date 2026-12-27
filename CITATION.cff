@@ -1,29 +1,31 @@
-cff-version: "1.2.0"
-message: "Please cite the paper and identify the version of the verification files you used."
-type: software
+cff-version: 1.2.0
+message: "Please cite the paper below when using this manuscript, verification script, or Lean 4 formalization."
 title: "Full Schmidt Number for PPT States with One Qutrit"
+type: software
+version: "1.1.1"
+date-released: "2026-12-26"
+repository-code: "https://github.com/zxcipo753/ppt-state-full-schmidt-number-qutrit"
 authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
   - family-names: Peng
     given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
     orcid: "https://orcid.org/0009-0009-2486-2485"
-    email: "qianpeng@student.unimelb.edu.au"
-version: "1.1.0"
-doi: "10.5281/zenodo.25663647"
-repository-code: "https://github.com/zxcipo753/ppt-state-full-schmidt-number-qutrit"
-license: MIT
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
 keywords:
-  - quantum entanglement
+  - quantum information
+  - bound entanglement
+  - PPT states
   - Schmidt number
-  - positive partial transpose
-  - qutrits
-  - positive maps
-  - Lean 4
+  - 2-positive maps
+  - Lean 4 formalization
 preferred-citation:
   type: unpublished
-  status: preprint
   title: "Full Schmidt Number for PPT States with One Qutrit"
   authors:
     - family-names: Wu
@@ -31,9 +33,8 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
     - family-names: Peng
       given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
       orcid: "https://orcid.org/0009-0009-2486-2485"
-      email: "qianpeng@student.unimelb.edu.au"
   year: 2026
   month: 12
-  version: "1.1.0"
-  doi: "10.5281/zenodo.25663647"
+  version: "1.1.1"

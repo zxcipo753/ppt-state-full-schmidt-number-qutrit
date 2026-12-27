@@ -670,11 +670,6 @@ matrices. The reduction from complex coefficients, the control of shared
 boundary sites and the extension to arbitrary matrices of rank at most
 two are proved in the text.
 
-\paragraph{Formalization scope.}
-Lean~4 proves that $\rho$ in~\eqref{eq:state} is PPT, verifies both ranks in Theorem~\ref{thm:main} and the trace identity~\eqref{eq:pair}, and rules out $W=P+Q^\Gamma$ with $P,Q\succeq0$.
-Assuming Lemma~\ref{lem:local} for $\max_i|a_i|=1$, Lean proves~\eqref{eq:margin}, $\SN(\rho)=3$ and the existence of a PPT state of Schmidt number three on $\C^3\otimes\C^n$ for every $n\ge1524$.
-The separate Lean proof of $G(x,y)\succ0$ on $[0,1]^2$ assumes $M_{abrs}\succ0$ for all indices in~\eqref{eq:matrices}, with the leading minors checked by \texttt{verify.py} and the remaining arguments for Lemma~\ref{lem:local} and the map $\Phi$ given in the text.
-
 \newpage
 \appendix
 \section{An integer certificate for the boundary estimate}\label{sec:bernstein}
@@ -749,8 +744,11 @@ the convex combination~\eqref{eq:convex} prove strict positivity on all
 proof of the boundary estimate.
 
 \newpage
+\subsection*{Formalization}
+An accompanying Lean~4 formalization archive (\texttt{qutrit-3x1524-lean4-v111.tar.gz}) accompanies this release and proves all five numbered results of the paper (Theorem~1 for all $n \ge 1524$ including the $2$-positive indecomposable Choi map, Lemmas~1--3, and Proposition~1, together with all 64 Bernstein boundary certificates) unconditionally, using only the standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The exported environment (38{,}353 declarations across 538 root theorems) passes \texttt{lake --wfail build}, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, and \texttt{nanoda\_bin} with zero errors; see \texttt{LEAN\_BUNDLE/SCOPE.md} and \texttt{LEAN\_BUNDLE/README.md} for exact module mappings and reproduction steps.
+
 \section*{Acknowledgments}
-This work was carried out with AI assistance from Antigravity and Codex for literature synthesis, proof exploration, computational verification, Lean 4 formalization, and manuscript preparation. All mathematical statements, proofs, and computations were independently audited and verified by the authors, who take full responsibility for the content.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean~4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \raggedright

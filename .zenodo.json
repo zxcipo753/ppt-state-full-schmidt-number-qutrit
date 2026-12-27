@@ -1,0 +1,27 @@
+{
+  "title": "Full Schmidt Number for PPT States with One Qutrit",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-26",
+  "version": "1.1.1",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>We construct explicit positive partial transpose (PPT) bipartite quantum states on C^3 x C^n with maximal Schmidt number 3 for every n >= 1524, together with an explicit 2-positive indecomposable linear map from M_3(C) to M_n(C) witnessing the full Schmidt number via 64 exact rational Bernstein certificates.</p><p>This release (v1.1.1) replaces the earlier conditional formalization with an end-to-end verified Lean 4 archive (qutrit-3x1524-lean4-v111.tar.gz) unconditionally proving all five numbered results (Theorem 1, Lemmas 1-3, and Proposition 1, including all 64 Bernstein certificates) with standard axioms only (38,353 declarations verified in leanchecker, leanchecker-paranoid, and nanoda_bin).</p>",
+  "keywords": [
+    "quantum information",
+    "bound entanglement",
+    "PPT states",
+    "Schmidt number",
+    "2-positive maps",
+    "Lean 4"
+  ]
+}
