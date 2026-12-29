@@ -4,10 +4,7 @@
 \usepackage[textwidth=6.46in,textheight=9.18in,centering,footskip=29pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
 \usepackage{tikz}
-\definecolor{ink}{RGB}{26,62,91}
-\definecolor{inner}{RGB}{0,103,105}
-\definecolor{side}{RGB}{161,64,21}
-\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+\usepackage[unicode,hidelinks,
   pdfauthor={Peiwei Wu and Qian Peng},
   pdftitle={Full Schmidt Number for PPT States with One Qutrit}]{hyperref}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
@@ -209,14 +206,16 @@ index the coefficients of a vector $y$.
 \def\boundarysites{-2/0,-2/1,-2/2,-1/2,0/2,1/1,2/0,2/-1,2/-2,1/-2,0/-2,-1/-1}
 \newcommand{\drawsites}{%
   \foreach \u/\v in \boundarysites
-    \draw[draw=ink,fill=white,line width=.72pt] (\u,\v) circle[radius=1.8pt];
+    \draw[draw=black,fill=white,line width=.72pt] (\u,\v) circle[radius=1.8pt];
   \foreach \u/\v in \ringsites
-    \fill[inner] (\u,\v) circle[radius=2.15pt];
-  \fill[ink] (0,0) ++(-1.9pt,-1.9pt) rectangle ++(3.8pt,3.8pt);}
+    \fill[black] (\u,\v) circle[radius=2.15pt];
+  \fill[black] (0,0) ++(-1.9pt,-1.9pt) rectangle ++(3.8pt,3.8pt);}
 \begin{scope}[x={(1.02cm,0cm)},y={(.51cm,.88335cm)}]
- \draw[ink!70,fill=ink!3,line width=.65pt] \hexagon;
- \filldraw[fill=inner!14,draw=inner,line width=.8pt] (0,0)--(1,0)--(0,1)--cycle;
- \draw[inner!80,line width=.7pt] (-2,1)--(1,1) (-2,0)--(2,0) (-1,-1)--(2,-1);
+ \draw[black,fill=white,line width=.65pt] \hexagon;
+ \foreach \t in {.12,.24,.36,.48,.60,.72,.84,.96}
+   \draw[line width=.32pt] (0,\t)--(\t,0);
+ \draw[line width=.8pt] (0,0)--(1,0)--(0,1)--cycle;
+ \draw[black,line width=.7pt] (-2,1)--(1,1) (-2,0)--(2,0) (-1,-1)--(2,-1);
  \drawsites
  \node[anchor=east] at (-2.14,0) {$s_2=0$};
  \node[anchor=north east] at (-.02,-.02) {$0$};
@@ -224,23 +223,23 @@ index the coefficients of a vector $y$.
  \node[anchor=south west] at (0,1) {$e_2$};
 \end{scope}
 \begin{scope}[shift={(5.4cm,.60cm)},x={(.718cm,0cm)},y={(.359cm,.62181cm)}]
- \draw[ink!70,fill=ink!3,line width=.65pt] \hexagon;
+ \draw[black,fill=white,line width=.65pt] \hexagon;
  \begin{scope}[shift={(4,-2)}]
-   \draw[ink!70,fill=inner!5,line width=.65pt] \hexagon;
+   \draw[black,fill=white,line width=.65pt] \hexagon;
    \drawsites
    \node[anchor=north] at (0,-.08) {$c'$};
  \end{scope}
  \drawsites
  \node[anchor=north] at (0,-.08) {$c$};
- \draw[side,line width=1.45pt] (2,-2)--(2,0);
+ \draw[black,line width=1.45pt] (2,-2)--(2,0);
  \foreach \v in {-2,-1,0}
-   \draw[side,fill=white,line width=1.12pt] (2,\v) circle[radius=2.1pt];
- \draw[side,line width=.6pt] (2.09,.06)--(2.15,.84)--(2.62,.84)
-     node[anchor=west,text=side] {$s_1=2$};
+   \draw[black,fill=white,line width=1.12pt] (2,\v) circle[radius=2.1pt];
+ \draw[black,line width=.6pt] (2.09,.06)--(2.15,.84)--(2.62,.84)
+     node[anchor=west,text=black] {$s_1=2$};
 \end{scope}
 \end{tikzpicture}
 \caption{A cell and a shared side. The six filled circles form $I$ and the
-open circles form $B$. On the left the shaded triangle gives one column.
+open circles form $B$. On the left the hatched triangle gives one column.
 The three horizontal segments are used when the third coefficient of the
 row relation vanishes. On the right $c=(0,0)$ and $c'=(4,-2)$.}
 \label{fig:cells}
@@ -620,7 +619,7 @@ $\Tr(WR)=\Tr(PR)+\Tr(QR^\Gamma)\ge0$, contradicting~\eqref{eq:pair}.
 \end{proof}
 
 \begin{remark}[The output dimension four]
-Yang, Leung and Tang~\cite[Question~3.9]{YLT} asked specifically about
+Yang, Leung and Tang~\cite[Question~3.9 of the preprint]{YLT} asked specifically about
 a $2$-positive indecomposable map $M_3\to M_4$. Winda~\cite{Winda}
 reported an affirmative answer. A separate preprint by
 Zhang~\cite[Theorem~1]{Zhang} asserts $\MP(3,4)=2$, which would exclude
@@ -669,6 +668,15 @@ the two sides of~\eqref{eq:convex}. Positivity follows from the coefficient
 matrices. The reduction from complex coefficients, the control of shared
 boundary sites and the extension to arbitrary matrices of rank at most
 two are proved in the text.
+
+\subsection*{Formalization}
+The Lean~4 archive proves Lemmas~1--3, Proposition~1 and Theorem~1.
+In particular, it proves $\MP(3,n)=3$ for every $n\ge1524$ and
+constructs the $2$-positive indecomposable map $M_3\to M_{1524}$.
+The proof of Lemma~2 checks positive definiteness on all 64 squares
+by integer elimination. It needs only the signs of the pivots.
+The floors of the minima in the appendix are computed separately
+by \texttt{verify.py} and are not used in the Lean proof.
 
 \newpage
 \appendix
@@ -744,15 +752,12 @@ the convex combination~\eqref{eq:convex} prove strict positivity on all
 proof of the boundary estimate.
 
 \newpage
-\subsection*{Formalization}
-An accompanying Lean~4 formalization archive (\texttt{qutrit-3x1524-lean4-v111.tar.gz}) accompanies this release and proves all five numbered results of the paper (Theorem~1 for all $n \ge 1524$ including the $2$-positive indecomposable Choi map, Lemmas~1--3, and Proposition~1, together with all 64 Bernstein boundary certificates) unconditionally, using only the standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The exported environment (38{,}353 declarations across 538 root theorems) passes \texttt{lake --wfail build}, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, and \texttt{nanoda\_bin} with zero errors; see \texttt{LEAN\_BUNDLE/SCOPE.md} and \texttt{LEAN\_BUNDLE/README.md} for exact module mappings and reproduction steps.
-
 \section*{Acknowledgments}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean~4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \raggedright
-\setlength{\itemsep}{6pt plus 1pt minus 1pt}
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}
 
 \bibitem{CYT}
 L. Chen, Y. Yang and W.-S. Tang,

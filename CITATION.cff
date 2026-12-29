@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the paper below when using this manuscript, verification script, or Lean 4 formalization."
 title: "Full Schmidt Number for PPT States with One Qutrit"
 type: software
-version: "1.1.1"
+version: "1.1.2"
 date-released: "2026-12-26"
 repository-code: "https://github.com/zxcipo753/ppt-state-full-schmidt-number-qutrit"
 authors:
@@ -37,4 +37,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
   month: 12
-  version: "1.1.1"
+  version: "1.1.2"
