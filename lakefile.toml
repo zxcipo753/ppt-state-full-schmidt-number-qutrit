@@ -1,0 +1,45 @@
+name = "qutrit_ppt"
+version = "1.1.1"
+defaultTargets = ["Qutrit", "QutritSolution"]
+
+moreLeanArgs = ["-j", "6"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Qutrit"
+
+[lean_lib.leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "QutritDeep"
+
+[lean_lib.leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "QutritFull"
+
+[lean_lib.leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "QutritSolution"
+
+[lean_lib.leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "QutritChallenge"
+
+[lean_lib.leanOptions]
+warningAsError = false
+weak.warn.sorry = false

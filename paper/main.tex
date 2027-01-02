@@ -1,0 +1,825 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=6.46in,textheight=9.18in,centering,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{tikz}
+\usepackage[unicode,hidelinks,
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdftitle={Full Schmidt Number for PPT States with One Qutrit}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\MP}{M_{\mathrm{PPT}}}
+\newcommand{\sites}{\mathcal S}
+\newcommand{\cols}{\mathcal P}
+\newcommand{\cent}{\mathcal O}
+\newcommand{\inside}{\mathcal I}
+\newcommand{\bdry}{\mathcal B}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}}
+\newcommand{\arxiv}[1]{\mbox{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}}
+\DeclareMathOperator{\SN}{SN}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\lcm}{lcm}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\intextsep}{13pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\title{\vspace{-2.1em}\bfseries Full Schmidt Number for PPT States\\[2pt] with One Qutrit}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle\vspace{-1.35em}
+
+\begin{abstract}
+We prove that $\MP(3,n)=3$ for every $n\ge 1524$ by constructing an explicit
+rational state $\rho$ with positive partial transpose on
+$\C^3\otimes\C^{1524}$ and a rational $2$-block-positive witness $W$
+with $\Tr(W\rho)<0$, yielding a $2$-positive indecomposable map
+$M_3\to M_{1524}$. This answers a question of Krebs and Gachechiladze.
+Product vectors span the range of $\rho$, but no ensemble of vectors of
+Schmidt rank at most two can reproduce its weights. A single linear
+relation among three rows gives a recurrence on each of 127 overlapping
+hexagons. We bound the mass on the six inner sites by boundary mass.
+Varying the weights between cells lets us count each shared site at most
+once, with a controlled error.
+\end{abstract}
+
+\section{Introduction}
+
+Can a state with positive partial transpose force every pure-state
+decomposition to contain a vector of Schmidt rank three when one system
+is a qutrit? For two qutrits the answer is
+negative by Yang, Leung and Tang~\cite{YLT}. Krebs and
+Gachechiladze~\cite[p.~2 of the preprint]{KG} constructed examples of
+Schmidt number three in $5\times5$ and $4\times12$ and asked whether
+the same Schmidt number occurs in $3\times n$ for some $n$. We show that it does.
+
+We work over $\C$ and write $M_d$ for the algebra of $d\times d$ matrices.
+The vector $\ket{X}=\sum_{i,p}X_{ip}\ket{i,p}$ associated with a matrix
+$X$ has Schmidt rank $\rank X$. The Schmidt number $\SN(S)$ of a positive
+semidefinite operator $S$ is the least $k$ for which $S$ is a finite sum
+of operators $\ket{X}\bra{X}$ with $\rank X\le k$~\cite{TH}. We set
+$\SN(0)=0$. Write $\Gamma$ for transposition on the first factor.
+A state is a positive semidefinite operator of trace one, and is PPT if
+its partial transpose is positive semidefinite. Let $\MP(d,n)$ denote the
+largest Schmidt number of a PPT state on $\C^d\otimes\C^n$.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge1524$ we have $\MP(3,n)=3$.
+In dimension $3\times1524$ there are an integer matrix $R\succeq0$ and a
+rational symmetric matrix $W$ such that
+\[
+ R^\Gamma\succeq0,\qquad \rank R=1603,\qquad \rank R^\Gamma=2286,
+ \qquad \Tr(WR)=-\frac{21197}{10000}.
+\]
+For every complex $3\times1524$ matrix $X$ of rank at most two,
+\begin{equation}\label{eq:margin}
+  \bra{X}W\ket{X}\ \ge\ \frac{\norm{X}_F^2}{60000\cdot 10^{4368}} .
+\end{equation}
+Thus $\rho=R/\Tr R$ has Schmidt number three, and $W$ is the Choi matrix
+of a $2$-positive indecomposable map $M_3\to M_{1524}$.
+\end{theorem}
+
+\subsection{The last unit of Schmidt number}
+
+Huber, Lami, Lancien and M\"uller-Hermes~\cite{HLLM} constructed PPT states
+of Schmidt number at least $\lceil(d-1)/4\rceil$ in $d\times d$.
+For $2\le d\le n$, they also proved the upper bound $d-1$ for states
+invariant under partial transpose on the smaller factor and for absolutely
+PPT states, i.e., states that remain PPT under every global unitary
+conjugation \cite[Theorems V.3 and V.4 of the preprint]{HLLM}.
+Ordinary PPT imposes neither condition.
+
+For general PPT states, Johnston and Lovitz~\cite[Theorem~1 and Corollary~3]{JL}
+obtained the lower bound
+\[
+ \MP(d,n)\ \ge\
+ \left\lceil\frac{n+d-\sqrt{(n-d)^2+4(n+d-1)}}{2}\right\rceil
+ \qquad(2\le d\le n).
+\]
+This gives $d-1$ once $n\ge3d-4$. The radicand exceeds $(n-d+2)^2$
+by $8(d-1)$, so even as $n$ grows the displayed guarantee never reaches
+$d$. With one qutrit it gives two for every $n\ge5$.
+Theorem~\ref{thm:main} supplies the missing unit for $n\ge1524$.
+We do not determine the least such $n$.
+
+\paragraph{Why a qutrit suffices.}
+For fixed $n\ge3$, Chen, Yang and Tang's projection
+theorem~\cite[Lemma~15(i),(iii) of the preprint]{CYT} gives
+\begin{equation}\label{eq:projection}
+ \MP(d,n)=d\ \text{for some }3\le d\le n
+ \quad\Longleftrightarrow\quad \MP(3,n)=3 .
+\end{equation}
+See also~\cite{KGext}. We give the factorization proof of~\cite[Appendix~A]{Zhang}
+for compression to three rows.
+Take a rank-three orthogonal projection $P$ on the first factor and set
+$L=P\otimes I$. Write $S=AA^*$ and $LSL=BB^*$, choosing columns of
+$B$ of Schmidt rank at most $\SN(LSL)$. After padding by zero columns,
+$LA$ and $B$ have identical row Gram matrices, so $B=LAU$ for some
+unitary $U$. Each column of $AU$ differs from its projection by a vector
+supported on the discarded $d-3$ rows in an adapted basis. Hence
+$\SN(S)\le\SN(LSL)+d-3$. If $\SN(S)=d$, the compression has Schmidt
+number three. It preserves PPT by congruence with $\bar P\otimes I$
+after partial transposition. Normalize the compression to obtain a
+state. The converse takes $d=3$.
+
+The same argument applied to a state of Schmidt number three in
+$4\times n$ guarantees only two after projection. This applies to the
+$4\times5$ construction in~\cite{KGext} and to Singh's $4\times4$
+example~\cite{Singh}. Embedding our example into a square
+system of local dimension $1524$ leaves its Schmidt number equal to three.
+
+\subsection{The obstruction to a positive decomposition}\label{sec:obstruction}
+
+We write $R=VV^*$ with $V$ injective. In any decomposition
+$R=\sum_\ell\ket{X_\ell}\bra{X_\ell}$, each $\ket{X_\ell}$ belongs to
+$\ran V$, since it is orthogonal to $\ker R$. Write
+$\ket{X_\ell}=Vy_\ell$. Applying a left inverse of $V$ and its adjoint gives
+\begin{equation}\label{eq:weights}
+ \sum_\ell y_\ell y_\ell^*=I,\qquad
+ \sum_\ell |y_{\ell,s}|^2=1\quad\text{for every coordinate }s .
+\end{equation}
+Suppose $H$ is diagonal and $y^*Hy\ge0$ whenever $\rank(Vy)\le2$.
+If every $X_\ell$ has rank at most two, then
+$\Tr H=\sum_\ell y_\ell^*Hy_\ell\ge0$. We construct such an $H$ with
+negative trace even though product vectors span $\ran V$.
+See~\cite[Sec.~IV]{Neko} for the general limitation of range tests.
+
+Each column of $Vy$ reads three weighted values on a lattice triangle.
+Rank at most two forces the \emph{same} relation on every column.
+On one hexagon this bounds the mass on six inner sites by the mass
+on twelve boundary sites. To obtain negative trace, we overlap the
+hexagons to give 762 inner sites and only 714 distinct boundary sites.
+We choose the weights so that two neighboring hexagons can never both
+need their shared side, up to an explicitly bounded error.
+
+\section{The state and its partial transpose}\label{sec:state}
+
+\subsection{Hexagons and heights}
+
+For $s=(s_1,s_2)\in\Z^2$ put
+\[
+ (h_0(s),h_1(s),h_2(s))=(-s_1-s_2,s_1,s_2),\qquad
+ |s|_H=\max_i|h_i(s)|,\qquad J_r=\{s:|s|_H\le r\}.
+\]
+Let $e_0=(0,0)$, $e_1=(1,0)$ and $e_2=(0,1)$. One cell consists of
+$J=J_2$, with inner ring $I=J_1\setminus\{0\}$ and boundary $B=J_2\setminus J_1$.
+Its triangles have vertices $p+e_i$, $0\le i\le2$, with
+\[
+ U=\{p\in J:p+e_1,p+e_2\in J\}.
+\]
+Translate this cell to the centers
+\[
+ C=\{(2a+4b,2a-2b):(a,b)\in J_6\},\qquad
+ \cols=\bigcup_{c\in C}(c+U),\qquad \sites=\bigcup_{c\in C}(c+J).
+\]
+The elements of $\cols$ index matrix columns. The elements of $\sites$
+index the coefficients of a vector $y$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round,font=\small]
+\def\hexagon{(-2,0)--(-2,2)--(0,2)--(2,0)--(2,-2)--(0,-2)--cycle}
+\def\ringsites{-1/0,-1/1,0/1,1/0,1/-1,0/-1}
+\def\boundarysites{-2/0,-2/1,-2/2,-1/2,0/2,1/1,2/0,2/-1,2/-2,1/-2,0/-2,-1/-1}
+\newcommand{\drawsites}{%
+  \foreach \u/\v in \boundarysites
+    \draw[draw=black,fill=white,line width=.72pt] (\u,\v) circle[radius=1.8pt];
+  \foreach \u/\v in \ringsites
+    \fill[black] (\u,\v) circle[radius=2.15pt];
+  \fill[black] (0,0) ++(-1.9pt,-1.9pt) rectangle ++(3.8pt,3.8pt);}
+\begin{scope}[x={(1.02cm,0cm)},y={(.51cm,.88335cm)}]
+ \draw[black,fill=white,line width=.65pt] \hexagon;
+ \foreach \t in {.12,.24,.36,.48,.60,.72,.84,.96}
+   \draw[line width=.32pt] (0,\t)--(\t,0);
+ \draw[line width=.8pt] (0,0)--(1,0)--(0,1)--cycle;
+ \draw[black,line width=.7pt] (-2,1)--(1,1) (-2,0)--(2,0) (-1,-1)--(2,-1);
+ \drawsites
+ \node[anchor=east] at (-2.14,0) {$s_2=0$};
+ \node[anchor=north east] at (-.02,-.02) {$0$};
+ \node[anchor=north west] at (1,0) {$e_1$};
+ \node[anchor=south west] at (0,1) {$e_2$};
+\end{scope}
+\begin{scope}[shift={(5.4cm,.60cm)},x={(.718cm,0cm)},y={(.359cm,.62181cm)}]
+ \draw[black,fill=white,line width=.65pt] \hexagon;
+ \begin{scope}[shift={(4,-2)}]
+   \draw[black,fill=white,line width=.65pt] \hexagon;
+   \drawsites
+   \node[anchor=north] at (0,-.08) {$c'$};
+ \end{scope}
+ \drawsites
+ \node[anchor=north] at (0,-.08) {$c$};
+ \draw[black,line width=1.45pt] (2,-2)--(2,0);
+ \foreach \v in {-2,-1,0}
+   \draw[black,fill=white,line width=1.12pt] (2,\v) circle[radius=2.1pt];
+ \draw[black,line width=.6pt] (2.09,.06)--(2.15,.84)--(2.62,.84)
+     node[anchor=west,text=black] {$s_1=2$};
+\end{scope}
+\end{tikzpicture}
+\caption{A cell and a shared side. The six filled circles form $I$ and the
+open circles form $B$. On the left the hatched triangle gives one column.
+The three horizontal segments are used when the third coefficient of the
+row relation vanishes. On the right $c=(0,0)$ and $c'=(4,-2)$.}
+\label{fig:cells}
+\end{figure}
+
+For $c=(2a+4b,2a-2b)$ define a slope $g_c$ and a height $F$ by
+\begin{equation}\label{eq:height}
+ g_c=(a+b,a),\qquad F_c(s)=g_c\cdot s-2(a^2+ab+b^2),\qquad
+ F(s)=\max_{c\in C} F_c(s).
+\end{equation}
+The geometric reason for these choices is that, with
+$Q(s)=s_1^2+s_1s_2+s_2^2$,
+\[
+ 6F_c(s)=Q(s)-Q(s-c).
+\]
+Thus a center nearest to $s$ in the norm $\sqrt Q$ gives its height.
+
+\begin{lemma}\label{lem:cells}
+On $c+J$ we have $F=F_c$. If $s$ belongs to two distinct cells, their
+centers can be ordered as $c,c'$ so that for some $j\in\{0,1,2\}$ and
+some constant $\lambda$,
+\begin{equation}\label{eq:boost}
+ (g_{c'}-g_c)\cdot e_i=\lambda+\one_{\{i=j\}}\quad(0\le i\le2),
+ \qquad h_j(s-c)=2,\quad h_j(s-c')=-2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $t\in J$ we have $Q(t)\le4$ by inspection of the six vertices
+and convexity. For distinct centers, $Q(c'-c)=12Q(a'-a,b'-b)$.
+If this exceeds 12 it is at least 24, so the triangle inequality gives
+$\sqrt{Q(s-c')}>2$ for $s\in c+J$.
+The remaining displacements are
+$\pm(2,2),\pm(4,-2),\pm(-2,4)$. Choose the signs so that the three
+displacements are $(-2,-2),(4,-2),(-2,4)$, respectively. Their slope
+differences are $(-1,-1),(1,0),(0,1)$, the linear forms $h_0,h_1,h_2$.
+In these orientations
+\[
+ F_{c'}(s)-F_c(s)=h_j(s-c)-2=h_j(s-c')+2 .
+\]
+Hence $F_c\ge F_{c'}$ on the first cell and $F_{c'}\ge F_c$ on the second.
+Equality holds at a shared site, giving~\eqref{eq:boost}.
+\end{proof}
+
+Only boundary sites can be shared. Denote the unions of centers, inner
+rings and boundaries by $\cent,\inside,\bdry$, respectively. No two cells
+share a triangle, since $h_j$ varies across its three vertices for every
+$j$. The finite counts are
+\begin{equation}\label{eq:counts}
+\begin{gathered}
+ |C|=127,\quad |J|=19,\quad |U|=12,\quad |\cols|=1524,\\
+ (|\cent|,|\inside|,|\bdry|)=(127,762,714),\qquad |\sites|=1603,
+ \qquad 0\le F(s)\le84\quad(s\in\sites).
+\end{gathered}
+\end{equation}
+For a direct enumeration, loop over $(a,b)\in J_6$ and $t\in J$.
+Insert $c+t$ in the set indexed by $|t|_H$ and record $F_c(c+t)$.
+Taking cardinalities after insertion counts each site once. The lower
+bound on $F$ also follows from $F_0=0$.
+
+\subsection{The operator and its range}
+
+Fix $T=10^{26}$. Define $V:\C^{\sites}\to\C^3\otimes\C^{\cols}$ and $R$ by
+\begin{equation}\label{eq:state}
+ (Vy)_{i,p}=T^{F(p+e_i)}y_{p+e_i},\qquad
+ R=VV^*,\qquad N=\Tr R,\qquad \rho=R/N .
+\end{equation}
+The coordinates $(i,p)$ with $p+e_i=s$ form a group of size $d_s$.
+Each site occurs, since $\bigcup_i(U+e_i)=J$, and $d_s\le3$.
+The columns of $V$ are nonzero and have disjoint supports. Consequently
+$R$ is an integer positive semidefinite matrix of rank $1603$, and
+\begin{equation}\label{eq:sizes}
+ V^*V=\diag(d_s t_s)_{s\in\sites},\qquad
+ t_s=T^{2F(s)},\qquad N=\sum_{s\in\sites} d_s t_s>0 .
+\end{equation}
+
+To see that product vectors span $\ran R$, take $z_1,z_2\ne0$ and write
+$z^s=z_1^{s_1}z_2^{s_2}$. With $y_s=T^{-F(s)}z^s$ we get
+$(Vy)_{i,p}=z^{e_i}z^p$, a rank-one matrix. The vectors $y$ so obtained
+span $\C^{\sites}$ because distinct Laurent monomials are linearly
+independent. This explains the need for the weight constraint~\eqref{eq:weights}.
+
+\subsection{The partial transpose}
+
+The $(i,p),(j,q)$ entry of $R^\Gamma$ vanishes unless
+$p+e_j=q+e_i$, or equivalently $p-e_i=q-e_j$. Thus we may group indices
+by $z=p-e_i$. Within such a block, the rows are indexed by
+$D_z=\{i:z+e_i\in\cols\}$ and the entries are $T^{2F(z+e_i+e_j)}$.
+Diagonal congruence by $\diag(T^{-F(z+2e_i)})_{i\in D_z}$ gives a matrix
+with diagonal one and off-diagonal entries $T^{-\Delta_{ij}}$, where
+\[
+ \Delta_{ij}=F(z+2e_i)+F(z+2e_j)-2F(z+e_i+e_j).
+\]
+Inserting $i$ in the list at $p-e_i$ once for every $(i,p)$ and sorting
+the gaps for unordered pairs in each list gives the following counts.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Block size & Gaps & Number of blocks & Rank per block\\
+\midrule
+1 & none & 78 & 1\\
+2 & $0$ & 78 & 1\\
+3 & $0,0,0$ & 762 & 1\\
+3 & $0,1,1$ & 684 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+These blocks account for all $4572$ coordinates. The first three types
+are all-ones matrices. The last is the Gram matrix of two copies of a
+unit vector and a third unit vector with inner product $T^{-1}$ with
+each copy. We conclude that $R^\Gamma\succeq0$ and
+$\rank R^\Gamma=78+78+762+2\cdot684=2286$.
+
+\section{A boundary estimate for one hexagon}\label{sec:local}
+
+For a set $A$ of sites write $m_A(u)=\sum_{s\in A}|u_s|^2$.
+We need a constant $\alpha$ large enough that
+$\alpha|\inside|>|\bdry|$. We take $\alpha=94/100$, for which
+$\alpha\cdot762=716.28$. The following estimate also specifies exactly
+which sides can be omitted when a coefficient vanishes.
+
+\begin{lemma}\label{lem:local}
+Suppose $a=(a_0,a_1,a_2)\in\C^3\setminus\{0\}$ and $u\in\C^J$ satisfy
+\begin{equation}\label{eq:relation}
+ \sum_{i=0}^2 a_i u_{p+e_i}=0 \qquad(p\in U).
+\end{equation}
+Define $B(a)$ by
+\[
+ B(a)=
+ \begin{cases}
+ B & \text{if all three coefficients are nonzero},\\
+ \{s\in B: |h_j(s)|<2\} & \text{if only $a_j$ is zero},\\
+ \varnothing & \text{if only one coefficient is nonzero}.
+ \end{cases}
+\]
+Then $\alpha m_I(u)\le m_{B(a)}(u)$.
+\end{lemma}
+
+\begin{proof}
+We may permute the three coefficients. Indeed, for a permutation $\sigma$
+of $\{0,1,2\}$ let $L$ be the linear map determined by
+$Le_i=e_{\sigma(i)}-e_{\sigma(0)}$. Then $h_{\sigma(i)}(Ls)=h_i(s)$,
+and $L$ maps the vertices of the triangle at $p$ to those of the
+triangle at $Lp-e_{\sigma(0)}$, in the prescribed order. This preserves
+the rings and transforms the omitted sides accordingly.
+
+If only $a_0$ is nonzero, $u$ vanishes on $U\supset I$.
+If only $a_2$ vanishes, consider the three horizontal segments in
+Figure~\ref{fig:cells}. Each consecutive pair is $p,p+e_1$ with $p\in U$.
+The squared moduli along each segment are a geometric progression with
+ratio $r=|a_0/a_1|^2$. The segments have $4,5,4$ sites, respectively.
+The two sites just inside the endpoints on each segment are precisely its
+sites in $I$. For $k=3,4$,
+\[
+ 1+r^k-r-r^{k-1}=(1-r)(1-r^{k-1})\ge0 .
+\]
+The endpoints together form $B(a)$, giving the estimate even with
+constant one.
+
+For three nonzero coefficients put a coefficient of largest modulus at
+index zero. Divide by $a_0$ and write $a_j/a_0=x_j e^{\mathrm i\theta_j}$
+for $j=1,2$. Replacing $u_s$ by
+$e^{\mathrm i(s_1\theta_1+s_2\theta_2)}u_s$ preserves all masses and
+reduces~\eqref{eq:relation} to
+\begin{equation}\label{eq:real}
+ u_p=-x u_{p+e_1}-y u_{p+e_2},\qquad (x,y)=(x_1,x_2)\in[0,1]^2 .
+\end{equation}
+The seven free variables are indexed by $A=J\setminus U$.
+We use the ordering
+\[
+ (2,-2),\quad (-2,2),\quad (2,-1),\quad (-1,2),\quad
+ (2,0),\quad (1,1),\quad (0,2).
+\]
+Specifying the values $v=(u_b)_{b\in A}$ determines the solution
+by descending induction on $p_1+p_2$. For $b\in A$ set
+\[
+ d_{sb}=\one_{\{s=b\}}\quad(s\in A),\qquad
+ d_{pb}=-d_{p+e_1,b}-d_{p+e_2,b}\quad(p\in U).
+\]
+Then $u=K(x,y)v$, where
+\begin{equation}\label{eq:kernel}
+ K_{sb}(x,y)=d_{sb}\,x^{b_1-s_1}y^{b_2-s_2}.
+\end{equation}
+A zero coefficient means a zero entry. Every path from $s$ to $b$
+in the recurrence uses the same numbers of the two positive steps,
+so the exponents of every nonzero term are nonnegative.
+
+Set $\omega_s=100$ on $B$, $-94$ on $I$ and $0$ at the origin. We obtain
+\begin{equation}\label{eq:gram}
+ \begin{aligned}
+ G(x,y)&=K(x,y)^{\mathsf T}\diag(\omega_s)K(x,y)
+        =\sum_{i,j=0}^8 G_{ij}x^iy^j,\\
+ v^*G(x,y)v&=100m_B(u)-94m_I(u).
+ \end{aligned}
+\end{equation}
+Each coordinate varies by at most four on $J$, giving the degree
+bounds. Appendix~\ref{sec:bernstein} proves that $G(x,y)$ is positive
+definite on the entire closed square by expressing it locally as a convex
+combination of positive definite matrices. Since $G$ is real symmetric,
+this also gives the required inequality for complex $v$.
+\end{proof}
+
+When the coefficients are all nonzero, Lemma~\ref{lem:local} may use
+the whole boundary. To exploit the two-term estimate we will discard
+small coefficients. The next lemma bounds the cost of doing this.
+
+\begin{lemma}\label{lem:repair}
+Let $\max_i|a_i|=1$ and let $u\in\C^J$ satisfy $\norm{u}\le Y$ and
+$\big|\sum_i a_i u_{p+e_i}\big|\le r$ for every $p\in U$. Then
+\begin{equation}\label{eq:repair}
+ m_{B(a)}(u)-\alpha m_I(u)\ge -200Yr-10000r^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Permute the coefficients so that $|a_0|=1$. Keep the seven free values
+fixed and solve~\eqref{eq:relation} exactly for $u'$ in descending order
+of $p_1+p_2$. At each pivot the error is at most $r$ plus the errors at
+the two successors, since $|a_j/a_0|\le1$. The pivot levels are
+$1,0,-1,-2$, so no error exceeds $(1+2+4+8)r=15r$. Thus
+$\norm{u-u'}\le15\sqrt{19}\,r<100r$ for $r>0$, and $u=u'$ if $r=0$.
+The diagonal form on the left of~\eqref{eq:repair} has operator norm at
+most one. Its value at $u'$ is nonnegative by Lemma~\ref{lem:local},
+and its change is bounded by $2\norm{u}\norm{u'-u}+\norm{u'-u}^2$.
+\end{proof}
+
+\section{One row relation for all cells}\label{sec:sum}
+
+To obtain a witness on the whole tensor product, we allow $\ket{X}$ to
+lie outside $\ran V$. Write
+\begin{equation}\label{eq:orth}
+ V^+=(V^*V)^{-1}V^*,\qquad y=V^+\ket{X},\qquad
+ \ket{X}=Vy+D,\qquad Y=\norm y,\qquad E=\norm D .
+\end{equation}
+Here $D\perp\ran V$ and the vector norm agrees with the Frobenius norm
+under our matrix identification. Fix $\eta=10^{-12}$.
+
+\begin{proposition}\label{prop:sum}
+If $\rank X\le2$, then, with $r=2E+2\eta Y$,
+\begin{equation}\label{eq:sum}
+ m_{\bdry}(y)-\alpha m_{\inside}(y)\ge -127(200Yr+10000r^2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose $\xi\in\C^3$ with $\max_i|\xi_i|=1$ and
+$\sum_i\xi_i X_{i,p}=0$ for all $p\in\cols$. For $c\in C$ put
+\[
+ M_c=\max_i|\xi_i|T^{g_c\cdot e_i},\qquad
+ b_{c,i}=\xi_i T^{g_c\cdot e_i}/M_c.
+\]
+For $p\in c+U$, Lemma~\ref{lem:cells} gives
+$F(p+e_i)=F_c(p)+g_c\cdot e_i$. Substituting~\eqref{eq:state}
+and~\eqref{eq:orth} in the row relation yields
+\begin{equation}\label{eq:approx}
+ \left|\sum_i b_{c,i}y_{p+e_i}\right|
+ =\frac{|\sum_i\xi_i D_{i,p}|}{T^{F_c(p)}M_c}\le 2E.
+\end{equation}
+Indeed the numerator is at most $\sqrt3 E$, and the denominator is
+$\max_i |\xi_i|T^{F(p+e_i)}\ge1$ by~\eqref{eq:counts}.
+
+Replace each $b_{c,i}$ of modulus less than $\eta$ by zero to obtain
+$a_c$. Some entry retains modulus one, so at most two entries change.
+The left side of~\eqref{eq:approx} with $a_c$ in place of $b_c$ is
+at most $r$. Apply Lemma~\ref{lem:repair} to $u_t=y_{c+t}$ on each cell.
+We claim that the sets $c+B(a_c)$ are pairwise disjoint.
+
+Take a shared site $s$ and order the two centers as in~\eqref{eq:boost}.
+Since the same $\xi$ was used for both cells, $b_{c'}$ is obtained from
+$b_c$ by multiplying its $j$th entry by $T$ and dividing all entries by
+the new maximum modulus. For example, across the side $s_1=2$ in
+Figure~\ref{fig:cells} this changes $(b_0,b_1,b_2)$ to a multiple of
+$(b_0,Tb_1,b_2)$. There are two possibilities.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item If $|b_{c,j}|<\eta$, then $a_{c,j}=0$. Since $h_j(s-c)=2$,
+the definition of $B(a_c)$ excludes $s-c$.
+\item If $|b_{c,j}|\ge\eta$, the two other entries at $c'$ have modulus
+at most $(T\eta)^{-1}<\eta$. Thus $B(a_{c'})=\varnothing$.
+\end{itemize}
+This comparison applies to every pair, including pairs at a vertex
+shared by three cells. Each inner site occurs exactly once.
+Summing~\eqref{eq:repair} over all 127 cells and adding the nonnegative
+mass at unused boundary sites proves~\eqref{eq:sum}.
+\end{proof}
+
+\section{The witness and the positive map}\label{sec:witness}
+
+The difference of masses in~\eqref{eq:sum} has negative trace in the
+$y$ coordinates. We can therefore add a small positive multiple of
+$\norm y^2$ and still detect the state. To control $D$ we add a multiple
+of the orthogonal projection onto $(\ran V)^\perp$, as in the witness
+construction of Singh~\cite[Eq.~(27)]{Singh}. Set
+\[
+ \delta=10^{-4},\qquad \mu=10^{15},\qquad
+ w_s=\one_{\bdry}(s)-\alpha\one_{\inside}(s)+\delta .
+\]
+Our witness is
+\begin{equation}\label{eq:W}
+ W=(V^+)^*\diag(w_s)V^+ +\mu(I-VV^+).
+\end{equation}
+For an entrywise formula let $J^{\rm all}_d$ be the $d\times d$
+all-ones matrix. In the grouping of~\eqref{eq:sizes} both matrices are
+block diagonal, with blocks
+\begin{equation}\label{eq:entries}
+ R_s=t_s J^{\rm all}_{d_s},\qquad
+ W_s=\mu I_{d_s}+
+ \left(\frac{w_s}{d_s^2 t_s}-\frac{\mu}{d_s}\right)J^{\rm all}_{d_s}.
+\end{equation}
+Indeed the column of $V$ supported on this group has all its nonzero
+entries equal to $T^{F(s)}$. Formula~\eqref{eq:entries} exhibits the
+rationality of $W$. Its eigenvalue on the constant line of each group
+is $w_s/(d_st_s)$ and on the orthogonal complement it is $\mu$. Thus
+$W$ has exactly 762 negative eigenvalues.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $\rank X\le2$, equations~\eqref{eq:orth} and~\eqref{eq:W} give
+\[
+ \bra X W\ket X
+ =m_{\bdry}(y)-\alpha m_{\inside}(y)+\delta Y^2+\mu E^2 .
+\]
+By Proposition~\ref{prop:sum} and $r^2\le8E^2+8\eta^2Y^2$, this is at least
+\begin{equation}\label{eq:residual}
+ \frac{\delta}{2}Y^2+\frac{\mu}{2}E^2+
+ \bigl(A_0Y^2-2B_0YE+C_0E^2\bigr),
+\end{equation}
+where
+\[
+ A_0=\frac{\delta}{2}-127(400\eta+80000\eta^2),\quad
+ B_0=127\cdot200,\quad
+ C_0=\frac{\mu}{2}-127\cdot80000 .
+\]
+We have $A_0>4\cdot10^{-5}$, $C_0>4\cdot10^{14}$ and $B_0=25400$,
+so $A_0C_0>B_0^2$. The parenthesis in~\eqref{eq:residual} is nonnegative.
+Orthogonality and~\eqref{eq:sizes} give
+\[
+ \norm X_F^2=\sum_s d_st_s|y_s|^2+E^2
+ \le 3\cdot10^{4368} Y^2+E^2 ,
+\]
+since $T^{2\cdot84}=10^{4368}$. This proves~\eqref{eq:margin}.
+In particular $W$ is $2$-block-positive, meaning that its quadratic
+form is nonnegative on all vectors of Schmidt rank at most two.
+
+The form $H=V^*WV=\diag(w_s)$ from Section~\ref{sec:obstruction} gives
+\begin{equation}\label{eq:pair}
+ \Tr(WR)=\sum_s w_s
+ =714-\frac{94}{100}\cdot762+\frac{1603}{10000}
+ =-\frac{21197}{10000}.
+\end{equation}
+It follows that $\Tr(W\rho)=-21197/(10000N)<0$.
+A decomposition into vectors of Schmidt rank at most two would give a
+nonnegative sum of quadratic forms, a contradiction. The first system
+has dimension three, hence $\SN(\rho)=3$. Local isometric embedding on
+the second system preserves PPT and Schmidt number. Indeed neither the
+embedding nor its adjoint can increase the ranks in a decomposition.
+This proves the assertion for all $n\ge1524$.
+
+In the original tensor product basis, write
+$W=\sum_{i,j=0}^2 E_{ij}\otimes W_{ij}$, with $E_{ij}$
+the matrix units of $M_3$. Define $\Phi(E_{ij})=W_{ij}$ and extend
+complex linearly. For $v=\sum_{\ell=1}^2 f_\ell\otimes v_\ell$ and
+$w=\sum_{\ell=1}^2 f_\ell\otimes w_\ell$, with $f_1,f_2$ the standard
+basis of $\C^2$, direct expansion gives
+\[
+ \bra w(\id_2\otimes\Phi)(\ket v\bra v)\ket w
+ =\bra z W\ket z,\qquad z=\sum_{\ell=1}^2\overline{v_\ell}\otimes w_\ell .
+\]
+These $z$ are exactly the vectors of Schmidt rank at most two.
+Positivity on rank-one inputs suffices by spectral decomposition, so
+$\Phi$ is $2$-positive. If $\Phi$ were the sum of a completely positive
+map and a completely positive map precomposed with transposition, its
+Choi matrix would have the form $P+Q^\Gamma$ with $P,Q\succeq0$.
+Indeed the Choi matrix of a completely positive map is the image of
+$\ket\Omega\bra\Omega$ under its amplification, where
+$\Omega=\sum_{i=0}^2\ket{i,i}$. Then
+$\Tr(WR)=\Tr(PR)+\Tr(QR^\Gamma)\ge0$, contradicting~\eqref{eq:pair}.
+\end{proof}
+
+\begin{remark}[The output dimension four]
+Yang, Leung and Tang~\cite[Question~3.9 of the preprint]{YLT} asked specifically about
+a $2$-positive indecomposable map $M_3\to M_4$. Winda~\cite{Winda}
+reported an affirmative answer. A separate preprint by
+Zhang~\cite[Theorem~1]{Zhang} asserts $\MP(3,4)=2$, which would exclude
+such a map. We record the short test from~\cite[Sec.~VI and supplement]{Neko}
+for the two public transcriptions of the proposed example.
+
+Use one-based indices in this remark. In the transcription of
+\cite[Eq.~(2)]{Winda}, read $x_i\overline{x_j}$ as $X_{ij}$.
+The output corner on rows and columns $3,4$ is
+\[
+ \left.\psi(X)\right|_{\{3,4\}}=
+ \begin{pmatrix}2\Tr X&-2X_{12}\\ -2X_{21}&\Tr X\end{pmatrix}.
+\]
+Thus the compression of the Choi matrix $C_\psi$ to
+$\ket{1,3},\ket{2,4}$ is
+\[
+ \begin{pmatrix}
+ (\psi(E_{11}))_{33}&(\psi(E_{12}))_{34}\\
+ (\psi(E_{21}))_{43}&(\psi(E_{22}))_{44}
+ \end{pmatrix}
+ =\begin{pmatrix}2&-2\\-2&1\end{pmatrix}.
+\]
+The separate transcription of the displayed Choi matrix
+\cite[p.~132]{Winda} has the same principal block at indices $3,8$.
+This block has determinant $-2$. For every parameter both readings give
+\[
+ z=\ket{1,3}+\ket{2,4},\qquad \bra z C_\psi\ket z=2-2-2+1=-1.
+\]
+Since $z$ has Schmidt rank two, neither formula gives a $2$-positive map. This test
+excludes only those formulas. Our proof is independent of any upper bound
+in $3\times4$ and leaves the $3\times5$ question in~\cite{Zhang} open.
+\end{remark}
+
+\paragraph{Scope of the computation.}
+The accompanying program \texttt{verify.py} generates the lattice,
+checks~\eqref{eq:counts} and reconstructs every nonzero entry of the
+partial transpose. It verifies positivity and ranks of the blocks,
+evaluates~\eqref{eq:pair} and checks the constants in~\eqref{eq:residual}.
+It also checks the two compressions in the remark.
+
+The only polynomial positivity test is the one in the appendix.
+The program computes all $36\,288$ leading minors in that test.
+As a separate check of the change of basis it solves~\eqref{eq:real}
+at the $9\times9$ rational interpolation nodes on each square and compares
+the two sides of~\eqref{eq:convex}. Positivity follows from the coefficient
+matrices. The reduction from complex coefficients, the control of shared
+boundary sites and the extension to arbitrary matrices of rank at most
+two are proved in the text.
+
+\subsection*{Formalization}
+The Lean~4 archive proves Lemmas~1--3, Proposition~1 and Theorem~1.
+In particular, it proves $\MP(3,n)=3$ for every $n\ge1524$ and
+constructs the $2$-positive indecomposable map $M_3\to M_{1524}$.
+The proof of Lemma~2 checks positive definiteness on all 64 squares
+by integer elimination. It needs only the signs of the pivots.
+The floors of the minima in the appendix are computed separately
+by \texttt{verify.py} and are not used in the Lean proof.
+
+\newpage
+\appendix
+\section{An integer certificate for the boundary estimate}\label{sec:bernstein}
+
+It remains to prove $G(x,y)\succ0$ on $[0,1]^2$ in~\eqref{eq:gram}.
+We use the Bernstein basis of degree eight,
+$\beta_r(u)=\binom8r u^r(1-u)^{8-r}$. These functions are nonnegative
+on $[0,1]$ and sum to one. Hence it suffices to certify positivity of
+the coefficient matrices in this basis on each of a collection of
+smaller squares. The subdivision below uses eight intervals per axis.
+
+For $a=0,\ldots,7$ and $0\le r,i\le8$, let
+\begin{equation}\label{eq:conversion}
+ L=\lcm\limits_{0\le k\le8}\binom8k=280,\qquad
+ C_a(r,i)=8^{8-i}\sum_{k=0}^{\min(i,r)}
+ \binom ik a^{i-k}\binom rk \frac{L}{\binom8k},
+\end{equation}
+with $0^0=1$. The binomial theorem gives
+$u^k=\sum_{r=k}^8\beta_r(u)\binom rk/\binom8k$.
+Expanding $((a+u)/8)^i$ now gives the coefficients
+$C_a(r,i)/(8^8L)$. Applying this identity in both variables, put
+\begin{equation}\label{eq:matrices}
+ M_{abrs}=\sum_{i,j=0}^8 C_a(r,i)C_b(s,j)G_{ij},\qquad
+ S=(8^8L)^2 .
+\end{equation}
+For $0\le a,b\le7$ and $u,v\in[0,1]$ we have
+\begin{equation}\label{eq:convex}
+ G\left(\frac{a+u}{8},\frac{b+v}{8}\right)
+ =\sum_{r,s=0}^8\beta_r(u)\beta_s(v)\frac{M_{abrs}}{S}.
+\end{equation}
+
+\paragraph{Finite calculation.}
+For a matrix $M$ write $D_k(M)$ for its leading principal minor of order
+$k$, in the free-site order of Lemma~\ref{lem:local}. The table gives
+$m_k=\big\lfloor\min_{a,b,r,s}D_k(M_{abrs})/S^k\big\rfloor$.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+$m_k$ & 100 & 10000 & 316914 & 31691446 & 356577484 & 4036757481 & 33100794170\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here are the steps to reproduce the table using only integers.
+Initialize the $G_{ij}$ to zero. For each site $t\in J$ and free sites
+$f,g\in A$ with $d_{tf}d_{tg}\ne0$, add $\omega_t d_{tf}d_{tg}$ to
+the $(f,g)$ entry of $G_{ij}$ at $(i,j)=f+g-2t$. This is precisely
+the expansion of~\eqref{eq:kernel} in~\eqref{eq:gram}. Form the
+$8^2\cdot9^2=5184$ matrices in~\eqref{eq:matrices}.
+
+For each matrix start with $q=1$ and successively take the first pivot
+$p$ of the current matrix. Record $p$, require $p>0$, and perform
+\[
+ \begin{pmatrix}p&v^{\mathsf T}\\ v&H\end{pmatrix}
+ \ \longmapsto\ \frac{pH-vv^{\mathsf T}}{q},
+ \qquad q\ \longleftarrow\ p ,
+\]
+using the old $q$ in the division. To see why the divisions are exact,
+after $k$ steps the remaining matrix is $D_k$ times the Schur complement
+of the initial leading block of size $k$, with $D_0=1$. Its first entry
+is $D_{k+1}$ by the block determinant formula. Taking its Schur
+complement and rescaling by $D_{k+1}/D_k$ gives the displayed update.
+The resulting entries are bordered minors of the original integer matrix.
+This proves the assertion by induction.
+
+All seven minima in the table are positive. Sylvester's criterion and
+the convex combination~\eqref{eq:convex} prove strict positivity on all
+64 closed squares, including their common edges. This completes the
+proof of the boundary estimate.
+
+\newpage
+\section*{Acknowledgments}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean~4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}
+
+\bibitem{CYT}
+L. Chen, Y. Yang and W.-S. Tang,
+Schmidt number of bipartite and multipartite states under local projections,
+\emph{Quantum Inf. Process.} \textbf{16} (2017), no.~3, 75.
+\doi{10.1007/s11128-016-1501-y}. \arxiv{1609.05100}.
+
+\bibitem{HLLM}
+M. Huber, L. Lami, C. Lancien and A. M\"uller-Hermes,
+High-dimensional entanglement in states with positive partial transposition,
+\emph{Phys. Rev. Lett.} \textbf{121} (2018), no.~20, 200503.
+\doi{10.1103/PhysRevLett.121.200503}. \arxiv{1802.04975}.
+
+\bibitem{JL}
+N. Johnston and B. Lovitz,
+PPT states of almost maximal Schmidt number,
+preprint (2026). \arxiv{2609.11849}.
+
+\bibitem{KG}
+R. Krebs and M. Gachechiladze,
+High Schmidt number concentration in quantum bound entangled states,
+\emph{Phys. Rev. Lett.} \textbf{132} (2024), no.~22, 220203.
+\doi{10.1103/PhysRevLett.132.220203}. \arxiv{2402.12966}.
+
+\bibitem{KGext}
+R. Krebs and M. Gachechiladze,
+Scaling bound entanglement through local extensions,
+\emph{Phys. Rev. A} \textbf{113} (2026), no.~6, 062428.
+\doi{10.1103/tcq7-q96m}. \arxiv{2509.07086}.
+
+\bibitem{Neko}
+Neko2333OWO,
+The Schmidt number of PPT states in $3\times4$ dimensions:
+partial results and the open case,
+preprint and supplementary material, Zenodo (2026).
+\doi{10.5281/zenodo.24092014}.
+
+\bibitem{Singh}
+G. Singh, Schmidt number of two-ququart PPT states and indecomposable
+$2$-positive maps, preprint (2026). \arxiv{2612.20617}.
+
+\bibitem{TH}
+B. M. Terhal and P. Horodecki, Schmidt number for density matrices,
+\emph{Phys. Rev. A} \textbf{61} (2000), no.~4, 040301(R).
+\doi{10.1103/PhysRevA.61.040301}.
+
+\bibitem{Winda}
+C. A. Winda,
+A class of $2$-positive entanglement witness in
+$\mathcal{B}(M_3(\C),M_4(\C))$,
+\emph{J. Linear Topol. Algebra} \textbf{14} (2025), no.~2, 129--136.
+\doi{10.71483/JLTA.2025.1217080}.
+
+\bibitem{YLT}
+Y. Yang, D. H. Leung and W.-S. Tang,
+All $2$-positive linear maps from $M_3(\C)$ to $M_3(\C)$ are decomposable,
+\emph{Linear Algebra Appl.} \textbf{503} (2016), 233--247.
+\doi{10.1016/j.laa.2016.03.050}. \arxiv{1603.03534}.
+
+\bibitem{Zhang}
+R. Zhang, Schmidt number bounds of PPT states, preprint (2026).
+\mbox{\url{https://github.com/a22886/PPT-Schmidt-bound}}.
+
+\end{thebibliography}
+\end{document}

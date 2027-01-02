@@ -1,0 +1,319 @@
+version: v0.4
+
+project:
+  name: Full Schmidt Number for PPT States with One Qutrit
+  description: >-
+    For every n >= 1524, the maximum Schmidt number of a state with
+    positive partial transpose (PPT) on the complex 3 x n system is three.
+    At 3 x 1524, Lean proves that the integer matrix R and its partial
+    transpose are positive semidefinite of ranks 1603 and 2286 respectively.
+    The state R/Tr(R) has Schmidt number three. A rational symmetric
+    witness W satisfies Tr(WR) = -21197/10000. Its quadratic form on every
+    complex 3 x 1524 matrix X of rank at most two is at least
+    ||X||_F^2 / (60000 * 10^4368). W is the Choi matrix of a 2-positive
+    indecomposable map from M_3 to M_1524. Local embedding gives the
+    maximum in larger dimensions. The six targets comprise a geometric
+    helper on disjoint triangle bases, the main theorem, three lemmas on
+    cell geometry, boundary mass and stability, and a global estimate
+    over 127 cells. Lean proves Bernstein positivity internally for
+    alpha = 94/100. The least dimension remains undetermined here.
+    The range 4 <= n <= 1379 is open in this development. For
+    1380 <= n <= 1523, a reported external Python witness check with
+    alpha = 189/200 is outside Lean and its script is unavailable here.
+  authors: [Peiwei Wu, Qian Peng]
+  responsible_maintainers: [Qian Peng]
+  corresponding_author:
+    name: Qian Peng
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "0009-0009-2486-2485"
+  license: MIT
+
+classification:
+  arxiv: [quant-ph, math-ph, math.FA]
+  msc2020: [81P40, 81P45, 15B48]
+
+sources:
+  - type: paper
+    title: Full Schmidt Number for PPT States with One Qutrit
+    authors: [Peiwei Wu, Qian Peng]
+    id: "doi:10.5281/zenodo.25746727"
+    location: "https://doi.org/10.5281/zenodo.25746727"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Zenodo v1.1.2, 26 December 2026, concept DOI 10.5281/zenodo.25663647.
+      The six targets cover the unnumbered disjointness observation after
+      Lemma 1 and all five numbered results of paper/main.tex. Theorem 1
+      fixes the map's output dimension at 1524 despite the deposit summary's
+      broader wording. Only the maximum extends to all n >= 1524.
+      The authors Qian Peng and Peiwei Wu explicitly release this Lean 4
+      repository under MIT (LICENSE); the Zenodo deposit retains CC BY 4.0.
+
+  - type: paper
+    title: Schmidt number for density matrices
+    authors: ["Barbara M. Terhal", "Paweł Horodecki"]
+    id: "doi:10.1103/PhysRevA.61.040301"
+    location: "https://arxiv.org/abs/quant-ph/9911117v4"
+    relationship: background
+    note: >-
+      Definition 1 supplies the standard meaning of Schmidt number.
+      Section 1 of Wu and Peng absorbs square roots of probabilities
+      into vectors and allows unnormalized positive operators. On states,
+      the least bound on the ranks of the reshaped columns in
+      Qutrit.ensemble gives the same definition. No Terhal–Horodecki
+      theorem is assumed or formalized.
+
+  - type: paper
+    title: Schmidt number of two-ququart PPT states and indecomposable 2-positive maps
+    authors: [Gurvir Singh]
+    id: "arxiv:2612.20617"
+    location: "https://arxiv.org/abs/2612.20617v1"
+    relationship: adapts
+    note: >-
+      Wu and Peng §5 adapts the penalty on the orthogonal complement
+      in equation (27), p. 4. Qutrit.witness and Qutrit.detector use a
+      lattice left inverse, shifted site weights and a fixed penalty
+      of 10^15. Singh's 4 x 4 state and map on M_4 are outside the proof.
+
+  - type: paper
+    title: "The Schmidt number of PPT states in 3 × 4 dimensions: partial results and the open case"
+    authors: [Neko2333OWO]
+    id: "doi:10.5281/zenodo.24092014"
+    relationship: formalizes
+    note: >-
+      Library only. Qutrit.Corner formalizes the two-by-two test credited
+      to Section VI and the supplement in the remark after Theorem 1's
+      proof. The quadratic value is conditional on the specified corner.
+      Section IV gives context for the limits of range tests. None of the
+      six targets assumes a small-dimension classification.
+
+  - type: paper
+    title: "A class of 2-positive entanglement witness in B(M₃(ℂ), M₄(ℂ))"
+    authors: ["C. A. Winda"]
+    id: "doi:10.71483/JLTA.2025.1217080"
+    relationship: other
+    note: >-
+      The transcriptions of equation (2) and page 132 in the preceding
+      note and its supplement are the objects of the corner test.
+      The original printed formulas were not independently checked here.
+      No assertion of 2-positivity is assumed.
+
+  - type: paper
+    title: High Schmidt Number Concentration in Quantum Bound Entangled States
+    authors: [Robin Krebs, Mariami Gachechiladze]
+    id: "doi:10.1103/PhysRevLett.132.220203"
+    location: "https://arxiv.org/abs/2402.12966v1"
+    relationship: other
+    note: >-
+      Page 2 asks whether a 3 x n PPT state can attain three for any n.
+      Theorem 1 of Wu and Peng answers this existence question. The earlier
+      5 x 5 and 4 x 12 examples are outside the development.
+
+  - type: paper
+    title: PPT states of almost maximal Schmidt number
+    authors: [Nathaniel Johnston, Benjamin Lovitz]
+    id: "arxiv:2609.11849"
+    location: "https://arxiv.org/abs/2609.11849v1"
+    relationship: background
+    note: >-
+      Theorem 1 and Corollary 3 guarantee at least two for 3 x n
+      when n >= 5. The displayed lower bound never reaches three for
+      a qutrit. Wu and Peng §1.1 compares this with attainment of three
+      for n >= 1524. The proof uses no result of Johnston and Lovitz.
+
+  - type: paper
+    title: "All 2-positive linear maps from M₃(ℂ) to M₃(ℂ) are decomposable"
+    authors: [Yu Yang, Denny H. Leung, Wai-Shing Tang]
+    id: "doi:10.1016/j.laa.2016.03.050"
+    location: "https://arxiv.org/abs/1603.03534v1"
+    relationship: background
+    note: >-
+      Theorem 3.2 and Remark 3.7 cover decomposability on M_3 and
+      Schmidt number two for entangled two-qutrit PPT states.
+      Question 3.9 asks about maps from M_3 to M_4. The six targets
+      resolve neither the output-four case nor any classification at 3 x 4.
+
+  - type: paper
+    title: High-Dimensional Entanglement in States with Positive Partial Transposition
+    authors: [Marcus Huber, Ludovico Lami, Cécilia Lancien, Alexander Müller-Hermes]
+    id: "doi:10.1103/PhysRevLett.121.200503"
+    location: "https://arxiv.org/abs/1802.04975v1"
+    relationship: background
+    note: >-
+      Corollary III.3 gives a lower bound of ceil((d-1)/4) in d x d.
+      Theorems V.3 and V.4 bound Schmidt number by d-1 for d <= n
+      under invariance on the smaller factor or absolute PPT, respectively.
+      Wu and Peng require only ordinary PPT.
+
+  - type: paper
+    title: Schmidt number of bipartite and multipartite states under local projections
+    authors: [Lin Chen, Yu Yang, Wai-Shing Tang]
+    id: "doi:10.1007/s11128-016-1501-y"
+    location: "https://arxiv.org/abs/1609.05100v1"
+    relationship: background
+    note: >-
+      Lemma 15(i),(iii) bounds the loss under local projection and
+      preserves full Schmidt number on compression to three rows.
+      The equivalence in Wu and Peng §1.1 lies outside the comparison.
+      Lean instead embeds the second system and proves preservation directly.
+
+  - type: paper
+    title: Scaling bound entanglement through local extensions
+    authors: [Robin Krebs, Mariami Gachechiladze]
+    id: "doi:10.1103/tcq7-q96m"
+    location: "https://arxiv.org/abs/2509.07086v1"
+    relationship: background
+    note: >-
+      Theorem 5 gives Schmidt number three in 4 x 5. Projecting away
+      a row guarantees only two by the general projection bound.
+
+  - type: paper
+    title: Schmidt number bounds of PPT states
+    authors: ["Zhang Runze"]
+    id: "https://github.com/a22886/PPT-Schmidt-bound"
+    location: "https://github.com/a22886/PPT-Schmidt-bound/blob/268af6f220be202fbb6dfae6f216b7555b9f21a2/SNbound2.pdf"
+    relationship: background
+    note: >-
+      Cited as R. Zhang without a revision. The linked copy was inspected
+      for this account. Appendix A gives the Gram argument for deleting
+      one row, extended in Wu and Peng §1.1 outside the comparison.
+      Theorem 1 claims a maximum of two in 3 x 4. This development
+      neither assumes nor verifies that claim.
+
+related_formalizations:
+  - id: "https://zenodo.org/records/25746727/files/qutrit-3x1524-lean4-v112.tar.gz"
+    relationship: builds-on
+    note: >-
+      The v1.1.2 archive supplies 47 proof modules (keeping the Lean proof
+      modules identical to v1.1.1 in doi:10.5281/zenodo.25695048 while updating
+      verification metadata to match the v1.1.2 manuscript digest). Of these,
+      28 match SHA256SUMS and 19 under Qutrit/ differ. For Comparator compatibility
+      the proof code replaces decide +kernel with decide, adds verified
+      list and matrix evaluation in Batch.lean and Owners.lean, and adjusts
+      the proofs in Bridge.lean, Fast.lean, Checks.lean and related files.
+      All six selected statement types are preserved. This package adds
+      Challenge and Solution entry points, selection and library-specific
+      warning settings. It omits the non-module Audit.lean.
+      The v1.1.2 verification.json manuscript_sha256 matches the released
+      v1.1.2 main.tex reproduced in paper/main.tex.
+  - id: "doi:10.5281/zenodo.25670655"
+    relationship: supersedes
+    note: >-
+      The v1.1.0 manuscript's formalization paragraph makes the local
+      lemma and coefficient positivity assumptions explicit. The v1.1.1
+      proofs discharge these obligations and include the Choi map.
+
+status:
+  scope: >-
+    Six theorems are selected in comparator.json. The five numbered
+    results and the geometric helper are proved without external
+    certificates. Qutrit.certified_cell proves the local inequality
+    using Bernstein positivity on 64 closed squares. Qutrit.grid_data
+    supplies the grid facts. Comparator permits propext, Quot.sound and
+    Classical.choice. The proof counts exclude the six intentional
+    Challenge placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+alignment:
+  statements:
+    - lean: Qutrit.triangle_disjoint
+      module: Qutrit.GridProof
+      source: "§2.1 after Lemma 1, paper/main.tex lines 288–295"
+      note: >-
+        Any finite set of integer parameter pairs gives pairwise disjoint
+        translates of the triangle bases under the center map. Boundaries
+        may overlap. Applying this helper to the 127 grid parameters gives
+        the column count used by the other statements.
+    - lean: Qutrit.main_theorem
+      module: Qutrit.Paper
+      source: "Theorem 1, lines 92–106"
+      note: >-
+        IsGreatest proves attainment and the upper bound for all natural
+        n >= 1524. At n = 1524 the state, ranks, trace, witness margin and
+        map are as in the abstract above. The margin includes X = 0.
+        R has natural entries. The real part in the quadratic form equals
+        the full form by Hermiticity. No trace condition is imposed on the map.
+    - lean: Qutrit.lemma_cells
+      module: Qutrit.Paper
+      source: "Lemma 1, lines 261–269"
+      note: >-
+        The height equals the cell plane on each grid cell. For distinct
+        translates sharing a site, the signed side and slope rule holds
+        in one orientation with integral offset, even beyond the grid.
+    - lean: Qutrit.lemma_local
+      module: Qutrit.Paper
+      source: "Lemma 2, lines 365–380"
+      note: >-
+        For any nonzero complex triple and exact relations on all twelve
+        triangles, active boundary mass is at least 94/100 of inner mass.
+        Three, two or one nonzero terms give the full rim, the rim off
+        the missing coefficient's two sides, or the empty set, respectively.
+    - lean: Qutrit.lemma_repair
+      module: Qutrit.Paper
+      source: "Lemma 3, lines 450–456"
+      note: >-
+        With maximum coefficient modulus one, cell norm at most Y and
+        all residual moduli at most r, active mass minus 94/100 of inner
+        mass is at least -200Yr-10000r^2. The bounds imply Y,r >= 0.
+        In both lemmas each 19-site assignment extends by zero to the lattice.
+    - lean: Qutrit.proposition_sum
+      module: Qutrit.Paper
+      source: "Proposition 1, lines 472–486"
+      note: >-
+        For every complex 3 x 1524 matrix of rank at most two, vectorized
+        as x, put y = V^+ x, Y = ||y|| and r = 2||x-Vy|| + 2*10^-12 Y.
+        Boundary mass of y minus 94/100 of its inner mass on the respective
+        unions is at least -127(200Yr+10000r^2). No range condition on x.
+
+known_gaps:
+  - >-
+    No minimal dimension is proved. The range 4 <= n <= 1379 remains
+    open here. In particular, this development gives no answer at 3 x 4
+    or 3 x 5.
+  - >-
+    For 1380 <= n <= 1523 the project reports only an external Python
+    witness check at alpha = 189/200. The separate script is unavailable
+    in this Lean package and the check was not independently confirmed.
+    It supplies no premise to any theorem.
+  - >-
+    The published verify.py uses 1524 columns and alpha = 94/100. Its
+    finite checks are outside Lean, including the 36,288 leading minors,
+    floors of the scaled minima and interpolation checks at 81 nodes
+    per square. Lean proves the needed positivity by division-free
+    elimination.
+  - >-
+    The comparison excludes the general projection equivalence, the
+    product-vector spanning argument, the full spectral and block tables,
+    and the output-four discussion. Qutrit.Corner treats the specified
+    compression separately. It does not classify 3 x 4 states.
+
+automation:
+  methods:
+    - method: manual
+      tool_setup: >-
+        Peiwei Wu and Qian Peng developed the mathematical strategy and
+        reviewed and revised the manuscript and the formalization scope.
+    - method: agent
+      tool_setup: >-
+        Antigravity and Codex assisted with proof exploration, Lean code,
+        verification scripts and manuscript drafting. Codex prepared the
+        Palomar interface and documentation and conducted a static pre-audit.
+    - method: other
+      tool_setup: >-
+        The Lean development uses kernel reduction for finite certificates.
+        The release reports kernel replay and separate exact Python checks.
+        Python output is never imported into Lean.
+
+review:
+  status: agent-reviewed
+  reviewers: [Codex]
+  notes: >-
+    The authors describe their review in the acknowledgments. Codex
+    compared the six statements, definitions and proof sources with the
+    released paper and archive, checked the literature and metadata, and
+    inspected a separate six-kernel Colab success log. That log reports
+    a disabled sandbox and a Mathlib manifest warning and gives no commit
+    hash. This static pre-audit involved no fresh kernel run. No protected
+    Palomar verification, registration or independent peer review is
+    claimed. Novelty and priority are unknown.

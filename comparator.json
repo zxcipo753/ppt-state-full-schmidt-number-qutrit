@@ -1,0 +1,17 @@
+{
+  "challenge_module": "QutritChallenge",
+  "solution_module": "QutritSolution",
+  "theorem_names": [
+    "Qutrit.triangle_disjoint",
+    "Qutrit.main_theorem",
+    "Qutrit.lemma_cells",
+    "Qutrit.lemma_local",
+    "Qutrit.lemma_repair",
+    "Qutrit.proposition_sum"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
